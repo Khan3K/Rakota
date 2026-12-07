@@ -47,7 +47,7 @@
 14. [Project layout](#-project-layout)
 15. [User testing](#-user-testing)
 16. [How Rakota meets the judging criteria](#-how-rakota-meets-the-judging-criteria)
-17. [Roadmap](#-roadmap)
+17. [What's built](#-whats-built)
 18. [Team](#-team)
 
 ---
@@ -588,7 +588,7 @@ Screenshot from the Rakota admin console (**Admin → Accounts**), taken on 8 De
 
 ---
 
-## 🗺️ Roadmap
+## ✅ What's built
 
 - [x] Timetable-based sorting with timestamp trust and wrong-clock fix
 - [x] Timetable import from photo, PDF and `.ics`
@@ -598,11 +598,6 @@ Screenshot from the Rakota admin console (**Admin → Accounts**), taken on 8 De
 - [x] Dropbox import, live sync and sync-out
 - [x] ZIP + bookmarked PDF export, calendar, attendance, wallpapers
 - [x] English and Bahasa Malaysia, PWA, dark mode
-- [ ] 🔍 Full-text search across every semester
-- [ ] 🤝 Share a subject folder with classmates
-- [ ] 🏫 Direct import from university timetable portals (MMU CLiC and others)
-- [ ] ☁️ Google Drive and OneDrive import
-- [ ] 📴 Offline upload queue
 
 ---
 

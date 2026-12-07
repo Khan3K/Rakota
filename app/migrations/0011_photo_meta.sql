@@ -1,0 +1,5 @@
+PRAGMA foreign_keys=ON;
+
+ALTER TABLE photos ADD COLUMN mime TEXT;
+ALTER TABLE photos ADD COLUMN week_no INTEGER;
+ALTER TABLE photos ADD COLUMN doc_kind TEXT;

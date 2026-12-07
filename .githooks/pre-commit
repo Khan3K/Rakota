@@ -1,0 +1,51 @@
+#!/bin/sh
+# Blocks accidental commits of secrets and user data.
+# Enable once with: git config core.hooksPath .githooks
+
+set -eu
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -n "$staged" ] || exit 0
+
+fail=0
+
+# 1) Secrets and runtime data must never be tracked.
+blocked=$(printf '%s\n' "$staged" | grep -E \
+  '(^|/)\.env$|(^|/)\.env\.[^e]|(^|/)storage/(db|logs|sessions|exports|tmp)/.+|\.sqlite(-shm|-wal|-writelock)?$|\.log$|(^|/)\.DS_Store$' \
+  || true)
+
+# .gitkeep placeholders are allowed.
+if [ -n "$blocked" ]; then
+  blocked=$(printf '%s\n' "$blocked" | grep -vE '/\.gitkeep$' || true)
+  if [ -n "$blocked" ]; then
+    echo "✖ Refusing to commit secrets/runtime data:" >&2
+    printf '  %s\n' "$blocked" >&2
+    fail=1
+  fi
+fi
+
+# 2) User media outside the synthetic demo folder.
+media=$(printf '%s\n' "$staged" | grep -iE '\.(jpe?g|png|gif|webp|heic|pdf|zip)$' \
+  | grep -vE '^(assets/|app/seed/|app/vendor/)' || true)
+if [ -n "$media" ]; then
+  echo "✖ Refusing to commit user media outside assets/ and app/seed/:" >&2
+  printf '  %s\n' "$media" >&2
+  fail=1
+fi
+
+# 3) Obvious credential patterns in staged text files.
+if git diff --cached -U0 --diff-filter=ACMR -- . ':(exclude)app/vendor/**' ':(exclude)assets/vendor/**' | grep -aE \
+  '(oc_sk_[A-Za-z0-9]{8,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|xox[baprs]-[A-Za-z0-9-]{10,})' \
+  >/dev/null 2>&1; then
+  echo "✖ Refusing to commit what looks like a credential." >&2
+  fail=1
+fi
+
+if [ "$fail" -ne 0 ]; then
+  echo "" >&2
+  echo "Remove the file from the index with: git rm --cached <path>" >&2
+  echo "See SECURITY.md for the data-handling policy." >&2
+  exit 1
+fi
+
+exit 0

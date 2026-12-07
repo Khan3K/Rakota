@@ -1,0 +1,9 @@
+# Defence in depth: storage is never reachable over HTTP and never executes PHP.
+Require all denied
+Options -Indexes
+
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar
+RemoveType .php .phtml

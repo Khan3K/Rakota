@@ -1,0 +1,36 @@
+# ---- Environment & secrets ------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---- Runtime data (never publish user data) -------------------------------
+/storage/db/*
+!/storage/db/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+/storage/exports/*
+!/storage/exports/.gitkeep
+/storage/tmp/*
+!/storage/tmp/.gitkeep
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-writelock
+*.log
+
+# ---- Dependencies ---------------------------------------------------------
+# Install with: cd app && composer install --no-dev
+/app/vendor/
+node_modules/
+
+# ---- OS / editor ----------------------------------------------------------
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/

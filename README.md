@@ -561,19 +561,17 @@ Did you find Rakota useful, and would you use it for your own class files?
 
 ### Accounts on the live site
 
-Screenshot from the Rakota admin console (**Admin → Accounts**), taken on 8 December 2026.
+Screenshot from the Rakota admin console (**Admin → Accounts**), taken on 8 December 2026. Every number below can be checked in the screenshot.
 
 | Measure | Result |
 |---|---|
 | Registered accounts | **12** (includes our own team and test accounts, such as the judge login) |
-| Accounts that connected Dropbox | **8 of 12** |
-| Semesters created | **8** |
-| Sign-ups | 6–8 December 2026 |
-| Account status | all **active** |
+| Sign-up dates | 6, 7 and 8 December 2026 |
+| Account status | **12 of 12 active** |
 
-![Rakota admin console: registered accounts, with names and emails blurred](docs/screenshots/user-proof-accounts.png)
+![Rakota admin console: 12 registered accounts, personal details blurred](docs/screenshots/user-proof-accounts.png)
 
-*Names, emails and Dropbox accounts are blurred to protect users' privacy.*
+*Names, emails, Dropbox accounts and semester counts are blurred to protect users' privacy.*
 
 ---
 

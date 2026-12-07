@@ -555,6 +555,22 @@ Did you find Rakota useful, and would you use it for your own class files?
 
 **What this tells us:** 8 of 10 students found Rakota useful for organising their class files.
 
+### Accounts on the live site
+
+Screenshot from the Rakota admin console (**Admin → Accounts**), taken on 8 December 2026.
+
+| Measure | Result |
+|---|---|
+| Registered accounts | **12** (includes our own team and test accounts, such as the judge login) |
+| Accounts that connected Dropbox | **8 of 12** |
+| Semesters created | **8** |
+| Sign-ups | 6–8 December 2026 |
+| Account status | all **active** |
+
+![Rakota admin console: registered accounts, with names and emails blurred](docs/screenshots/user-proof-accounts.png)
+
+*Names, emails and Dropbox accounts are blurred to protect users' privacy.*
+
 ---
 
 ## 🏆 How Rakota meets the judging criteria

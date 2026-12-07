@@ -122,6 +122,10 @@ Every university student does this:
 | **Bahasa Malaysia** | **Privacy page** |
 | ![BM](docs/screenshots/11-bahasa-malaysia.png) | ![Privacy](docs/screenshots/12-privacy.png) |
 
+**Real accounts on the live site** (admin console, names and emails blurred, see [User testing](#-user-testing)):
+
+![Rakota admin console: 12 registered accounts, names and emails blurred](docs/screenshots/user-proof-accounts.png)
+
 ## 📱 Phone UI
 
 Most students take class photos on their phone, so Rakota is designed for phones first. Every screen works one-handed in the browser, or Rakota can be installed as an app (PWA) with **Add to Home Screen**.
@@ -578,7 +582,7 @@ Screenshot from the Rakota admin console (**Admin → Accounts**), taken on 8 De
 | Criterion | Weight | Evidence |
 |---|---|---|
 | **Working product** | 40% | **Live** at the link above. Full flow: account → semester → timetable import → upload/Dropbox → automatic sorting → review → ZIP/PDF export. 28 migrations, admin console, repeatable benchmark, security audit. |
-| **Real-world usefulness** | 30% | Tested live with MMU students (see [User testing](#-user-testing)). Solves a weekly problem for **every student**. Built around Malaysian university timetables and course codes, bilingual EN/BM, works on cheap phones, and adds attendance, a photo calendar and timetable wallpapers students actually use. |
+| **Real-world usefulness** | 30% | Tested live with MMU students: 8 of 10 would use it, and 12 accounts are registered on the live site (see [User testing](#-user-testing)). Solves a weekly problem for **every student**. Built around Malaysian university timetables and course codes, bilingual EN/BM, works on cheap phones, and adds attendance, a photo calendar and timetable wallpapers students actually use. |
 | **Creativity** | 20% | Uses **your timetable as the main AI signal**, which no gallery app does. A cost-aware cascade (memory → time → text → AI) that **learns from corrections**, fixes wrong phone clocks automatically and explains every decision. |
 | **Demo** | 10% | A 60-second story: a messy camera roll goes in, it sorts itself, you fix one file, and you download clean subject PDFs. The sample semester makes it repeatable. |
 

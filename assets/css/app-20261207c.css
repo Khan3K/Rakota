@@ -2146,3 +2146,25 @@ input:not([type="checkbox"]):not([type="radio"]),textarea,select{font-size:16px!
 /* Rakota logo mark */
 .brand-logo{background:transparent!important;object-fit:contain;display:block}
 .brand-mark.brand-logo{box-shadow:0 3px 10px rgba(27,95,174,.18)}
+
+/* ---- Review board polish (2026-12-07) ------------------------------------
+   Thumbnails kept their HTML height="240" and stretched into tall, cropped
+   cards, cutting slide titles off. Lock them to 4:3 and add a time caption. */
+.board .tile img{height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top center}
+.tile .tile-meta{display:flex;align-items:center;gap:5px;padding:6px 7px 7px;font-size:11px;line-height:1.2;color:var(--text-2);font-variant-numeric:tabular-nums;white-space:nowrap;border-top:1px solid var(--border);background:var(--surface)}
+.tile-meta .tm-time{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.tile-meta .tm-week,.tile-meta .tm-cat{flex:none;font-size:10px;font-weight:700;letter-spacing:.02em;padding:1px 5px;border-radius:999px;background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+.tile-meta .tm-cat{background:color-mix(in srgb,var(--c3) 14%,var(--surface));color:var(--c3);border-color:color-mix(in srgb,var(--c3) 30%,var(--border))}
+/* Week, source and method now live in the caption, so nothing covers the slide title. */
+.board .tile > .week-badge,.board .tile > .tbadge,.board .tile > .cat-badge{display:none}
+@media (min-width:1024px){.board .column{flex:0 0 calc((100% - 32px) / 3);min-width:230px}}
+.tile .edge{top:0;bottom:auto}
+.board .column{background:var(--surface);border-radius:14px}
+.board .column .tiles{gap:10px}
+.folder-item .name .code{display:block;font-size:11px;color:var(--text-3);font-variant-numeric:tabular-nums;margin-top:1px}
+.folder-item .name{line-height:1.25}
+[data-theme="dark"] .tile .tile-meta{border-color:#39465a}
+/* Top-bar labels (Folders/Timetable/Wallpaper) ran into each other: give each button room for its label. */
+.topbar-actions .topbar-nav{gap:4px}
+.topbar-actions .topbar-nav .icon-btn,.topbar-actions .privacy-top{width:auto;min-width:46px;padding-left:6px;padding-right:6px}
+.board .tile .checkmark{left:auto;right:6px;top:6px;box-shadow:0 0 0 2px var(--surface)}

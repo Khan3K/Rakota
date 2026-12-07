@@ -26,6 +26,22 @@ function categoryBadge(array $p): string {
     return '<span class="cat-badge cat-' . $cat . '">' . $labels[$cat] . '</span>';
 }
 
+/** Small caption under each thumbnail: when the file was taken, so students can scan a column quickly. */
+function tileMeta(array $p): string {
+    $taken = (string) ($p['taken_local'] ?? '');
+    if ($taken !== '' && ($ts = strtotime($taken)) !== false) {
+        $label = date('D H:i', $ts);
+    } else {
+        $label = 'No time';
+    }
+    $week = !empty($p['week']) ? '<span class="tm-week">W' . str_pad((string) (int) $p['week'], 2, '0', STR_PAD_LEFT) . '</span>' : '';
+    $cat = (string) ($p['source_kind'] ?? '');
+    $catLabels = ['document' => 'DOC', 'screenshot' => 'SCREEN', 'messaging' => 'CHAT'];
+    $catTag = isset($catLabels[$cat]) ? '<span class="tm-cat cat-' . $cat . '">' . $catLabels[$cat] . '</span>' : '';
+    $method = (string) ($p['method'] ?? 'time');
+    return '<span class="tile-meta" title="' . View::e(View::t('review.method.' . $method)) . '">' . $week . $catTag . '<span class="tm-time">' . View::e($label) . '</span></span>';
+}
+
 function tile(array $p): string {
     $color = ((int) ($p['color_idx'] ?? 0) % 8) + 1;
     $label = $p['subject_name'] ?? ($p['bucket'] === 'personal' ? View::t('review.personal') : ($p['bucket'] === 'documents' ? 'Documents & notes' : View::t('review.needs')));
@@ -33,11 +49,13 @@ function tile(array $p): string {
     if (!empty($p['week'])) { $badges .= '<span class="week-badge">W' . str_pad((string) (int) $p['week'], 2, '0', STR_PAD_LEFT) . '</span>'; }
     if ((int) ($p['near_edge'] ?? 0) === 1) { $badges .= '<span class="badge warn" style="position:absolute;left:4px;bottom:6px;height:20px;padding:0 4px;font-size:10px">' . View::icon('triangle-alert', 'sm') . '</span>'; }
     if (!empty($p['dup_group'])) { $badges .= '<span class="badge" style="position:absolute;left:4px;top:32px;height:20px;padding:0 4px;font-size:10px">' . View::icon('copy', 'sm') . '</span>'; }
-    if (($p['blur_score'] ?? 9999) !== null && (float) $p['blur_score'] <= 500) { $badges .= '<span class="badge" style="position:absolute;right:4px;bottom:6px;height:20px;padding:0 4px;font-size:10px">' . View::icon('eye-off', 'sm') . '</span>'; }
+    // Only flag blur when a score was actually measured (null used to show the icon on every photo).
+    if (isset($p['blur_score']) && (float) $p['blur_score'] <= 500) { $badges .= '<span class="badge" style="position:absolute;right:4px;bottom:6px;height:20px;padding:0 4px;font-size:10px">' . View::icon('eye-off', 'sm') . '</span>'; }
     return '<button type="button" class="tile" data-photo-id="' . (int) $p['id'] . '" data-bucket="' . View::e($p['bucket']) . '" data-subject="' . (int) ($p['subject_id'] ?? 0) . '" aria-label="' . View::e($label . ($p['taken_local'] ? ', ' . $p['taken_local'] : '')) . '">'
         . '<img src="/photo/' . (int) $p['id'] . '/thumb" alt="" loading="lazy" decoding="async" width="320" height="240">'
         . '<span class="checkmark">' . View::icon('check', 'sm') . '</span>'
         . '<span class="edge" style="background:var(--c' . $color . ')"></span>'
+        . tileMeta($p)
         . photoBadges($p) . $badges . categoryBadge($p)
         . '</button>';
 }
@@ -56,7 +74,7 @@ function tile(array $p): string {
         <?php if ($f['type'] !== 'subject') continue; ?>
         <a class="folder-item" href="/review?subject=<?= (int) $f['subject_id'] ?>">
           <span class="dot" style="background:var(--c<?= ((int) $f['color_idx'] % 8) + 1 ?>)"></span>
-          <span class="name"><?= View::e($f['name']) ?><?= $f['code'] ? ' (' . View::e($f['code']) . ')' : '' ?></span>
+          <span class="name"><?= View::e($f['name']) ?><?php if ($f['code']): ?><small class="code"><?= View::e($f['code']) ?></small><?php endif; ?></span>
           <span class="count"><?= (int) $f['count'] ?></span>
         </a>
       <?php endforeach; ?>

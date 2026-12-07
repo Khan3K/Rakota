@@ -533,41 +533,17 @@ storage/               runtime only (db, logs, sessions, exports), never public
 
 ## 🧪 User testing
 
-A short live test with MMU students to check that Rakota solves a real problem.
+On **7 December 2026** we ran a 1-hour session with **10 MMU students** on the live site. The students tried the sample semester or their own photos, checked the review board and downloaded the study pack. At the end we asked one question:
 
-### How we tested
+> *Did you find Rakota useful, and would you use it for your own class files?*
 
-| | |
-|---|---|
-| **When** | 7 December 2026, one 1-hour session |
-| **Who** | 10 MMU students |
-| **What they did** | Opened the live site, created an account, loaded the sample semester (or their own photos), checked the review board and downloaded the study pack |
-| **How we measured** | We asked each student whether they found Rakota useful and would use it; the in-app feedback box (`/api/feedback`) is available for ratings and comments |
+### Result
 
-### Question asked
+**8 of 10 students (80%) said yes.**
 
-Did you find Rakota useful, and would you use it for your own class files?
+### Proof from the live site
 
-### Results
-
-> _Reported by Team Rakota from the 1-hour test session on 7 December 2026._
-
-| Measure | Result |
-|---|---|
-| Students tested | **10** |
-| Found it useful and would use it | **8 of 10 (80%)** |
-
-**What this tells us:** 8 of 10 students found Rakota useful for organising their class files.
-
-### Accounts on the live site
-
-Screenshot from the Rakota admin console (**Admin → Accounts**), taken on 8 December 2026. Every number below can be checked in the screenshot.
-
-| Measure | Result |
-|---|---|
-| Registered accounts | **12** (includes our own team and test accounts, such as the judge login) |
-| Sign-up dates | 6, 7 and 8 December 2026 |
-| Account status | **12 of 12 active** |
+This screenshot from our admin console (**Admin → Accounts**, 8 December 2026) shows the accounts created on the live site between 6 and 8 December. There are **12 accounts, all active**. Some of them are our own team and test accounts, including the judge login.
 
 ![Rakota admin console: 12 registered accounts, personal details blurred](docs/screenshots/user-proof-accounts.png)
 

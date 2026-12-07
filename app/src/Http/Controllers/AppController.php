@@ -2080,7 +2080,7 @@ final class AppController
         $err = trim((string) ($request->query['error'] ?? ''));
         $workspace = $this->sessions->workspaceId($request);
         if ($err !== '' || $code === '' || $state === '') {
-            Response::html('<!doctype html><meta charset="utf-8"><title>Dropbox</title><body style="font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0"><div style="text-align:center"><h2>Dropbox not connected</h2><p>' . View::e($err !== '' ? $err : 'The connection was cancelled.') . '</p><a href="/upload">Back to ILMU</a></div></body>', 400);
+            Response::html('<!doctype html><meta charset="utf-8"><title>Dropbox</title><body style="font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0"><div style="text-align:center"><h2>Dropbox not connected</h2><p>' . View::e($err !== '' ? $err : 'The connection was cancelled.') . '</p><a href="/upload">Back to Rakota</a></div></body>', 400);
             return;
         }
         try {
@@ -2095,11 +2095,11 @@ final class AppController
             } elseif ($reason !== 'oauth_state') {
                 $msg = 'Dropbox connection failed (' . htmlspecialchars($reason, ENT_QUOTES, 'UTF-8') . '). Please try again.';
             }
-            Response::html('<!doctype html><meta charset="utf-8"><title>Dropbox</title><body style="font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0"><div style="text-align:center"><h2>Could not connect Dropbox</h2><p>' . $msg . '</p><p><a href="/dropbox/auth" style="display:inline-block;padding:10px 22px;background:#2456A6;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">Try again</a> &nbsp; <a href="/upload">Back to ILMU</a></p></div></body>', 400);
+            Response::html('<!doctype html><meta charset="utf-8"><title>Dropbox</title><body style="font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0"><div style="text-align:center"><h2>Could not connect Dropbox</h2><p>' . $msg . '</p><p><a href="/dropbox/auth" style="display:inline-block;padding:10px 22px;background:#2456A6;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">Try again</a> &nbsp; <a href="/upload">Back to Rakota</a></p></div></body>', 400);
             return;
         }
         if (($account['has_write'] ?? null) === false) {
-            Response::html('<!doctype html><meta charset="utf-8"><title>Dropbox permission</title><body style="font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0"><div style="text-align:center;max-width:520px"><h2>Dropbox connected, but write permission is still missing</h2><p>ILMU can read Dropbox files, but cannot save photos back yet. Tap Reconnect and make sure Dropbox shows the files-and-folders write permission.</p><p><a href="/dropbox/auth" style="display:inline-block;padding:10px 22px;background:#2456A6;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">Reconnect Dropbox</a> &nbsp; <a href="/account">Account</a></p></div></body>', 409);
+            Response::html('<!doctype html><meta charset="utf-8"><title>Dropbox permission</title><body style="font-family:system-ui;display:grid;place-items:center;min-height:100vh;margin:0"><div style="text-align:center;max-width:520px"><h2>Dropbox connected, but write permission is still missing</h2><p>Rakota can read Dropbox files, but cannot save photos back yet. Tap Reconnect and make sure Dropbox shows the files-and-folders write permission.</p><p><a href="/dropbox/auth" style="display:inline-block;padding:10px 22px;background:#2456A6;color:#fff;border-radius:8px;text-decoration:none;font-weight:600">Reconnect Dropbox</a> &nbsp; <a href="/account">Account</a></p></div></body>', 409);
             return;
         }
         // The review page sees dbx=reconnected and resumes the pending sync-out

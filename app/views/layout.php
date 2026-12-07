@@ -44,7 +44,7 @@ $langUrl = $appPath . '?' . http_build_query($appQuery);
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="csrf-token" content="<?= View::e($csrf) ?>">
 <meta name="color-scheme" content="light dark">
-<title><?= View::e($title) ?> · ILMU</title>
+<title><?= View::e($title) ?> · Rakota</title>
 <link rel="manifest" href="<?= View::e(View::asset('/manifest.webmanifest')) ?>">
 <link rel="icon" href="<?= View::e(View::asset('/assets/icons/favicon.svg')) ?>" type="image/svg+xml">
 <link rel="stylesheet" href="<?= View::e(View::asset('/assets/css/app-20261207c.css')) ?>">
@@ -62,7 +62,7 @@ $langUrl = $appPath . '?' . http_build_query($appQuery);
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="/">
-      <span class="brand-mark">I</span>
+      <img class="brand-mark brand-logo" src="<?= View::e(View::asset('/assets/icons/rakota-logo.png')) ?>" alt="">
       <span><?= View::e(View::t('app.name')) ?><small><?= View::e($headerLabel) ?></small></span>
     </a>
     <span class="topbar-spacer"></span>

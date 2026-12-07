@@ -8,7 +8,7 @@ $isRegister = ($mode ?? 'login') === 'register';
 <main id="main" class="page page-narrow stack">
   <section class="card pad-lg auth-card">
     <div style="text-align:center">
-      <span class="brand-mark" style="margin:0 auto 12px;width:40px;height:40px;font-size:16px;border-radius:10px">I</span>
+      <img class="brand-mark brand-logo" src="<?= View::e(View::asset('/assets/icons/rakota-logo.png')) ?>" alt="Rakota" style="margin:0 auto 12px;width:40px;height:40px;border-radius:10px">
       <h1 style="font-size:24px"><?= $isRegister ? 'Create your account' : 'Welcome back' ?></h1>
       <p class="card-sub" style="margin-top:6px"><?= $isRegister
         ? 'Your semesters, photos and Dropbox connection will follow you to any device.'

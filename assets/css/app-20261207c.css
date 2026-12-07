@@ -2168,3 +2168,63 @@ input:not([type="checkbox"]):not([type="radio"]),textarea,select{font-size:16px!
 .topbar-actions .topbar-nav{gap:4px}
 .topbar-actions .topbar-nav .icon-btn,.topbar-actions .privacy-top{width:auto;min-width:46px;padding-left:6px;padding-right:6px}
 .board .tile .checkmark{left:auto;right:6px;top:6px;box-shadow:0 0 0 2px var(--surface)}
+
+/* ---- Phone polish (2026-12-08) --------------------------------------------
+   Found by checking every page at 320–390px wide. */
+.folder-code{display:block;font-size:11.5px;font-weight:500;color:var(--text-3);font-variant-numeric:tabular-nums;margin-top:1px}
+@media (max-width:600px){
+  /* Folder cards: one clean cover instead of three cropped slivers */
+  .folder-cover{display:block;min-height:0;height:auto}
+  .folder-cover img{display:none;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+  .folder-cover img:first-child{display:block}
+  .home-folder-card strong,.folder-card strong{display:block;line-height:1.25;overflow-wrap:anywhere}
+  /* Review steps: numbers + short labels that fit */
+  .tt-steps{gap:4px}
+  .tt-step{min-width:0;padding-left:6px;padding-right:6px}
+  .tt-step span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+  /* Calendar filter: full-width select, button beside it */
+  form[action="/calendar"]{display:flex;flex-wrap:nowrap;width:100%}
+  form[action="/calendar"] .select{flex:1;min-width:0!important;width:auto}
+  /* Wallpaper style cards: title on one line, description underneath */
+  .wall-style strong{display:block}
+  .wall-style .caption{display:block;font-size:11.5px;line-height:1.35;margin-top:2px}
+  /* Account: Dropbox icon sits at the top, not floating beside the text */
+  .card .row:has(> .icon.lg){align-items:flex-start}
+  .card .row > .icon.lg{flex:none;margin-top:4px}
+  /* Bigger, thumb-friendly controls */
+  .btn,.select,.input{min-height:44px}
+}
+@media (max-width:360px){
+  /* Small phones (320–360px): the top bar overflowed by ~8px and clipped the menu */
+  .topbar-actions{gap:0}
+  .topbar-actions .icon-btn{width:36px;min-width:36px;padding:0}
+  .brand{gap:8px}
+  .brand > span:not(.brand-mark),.brand strong{font-size:15px}
+  .account-menu summary .chev,.account-menu summary .icon.sm{display:none}
+}
+@media (max-width:600px){
+  /* Page action buttons started from the right with a ragged edge: start them on the left */
+  .row.between > .btn-row,.home-head-actions{justify-content:flex-start;width:100%}
+  .row.between:has(> .btn-row){flex-wrap:wrap}
+  /* Review steps: only the current step keeps its label on phones */
+  .tt-step:not(.is-active) span{display:none}
+  .tt-step.is-active{flex:1}
+  /* "Needs review" cards: folder picker and Save on one line */
+  .sort-move{display:flex;gap:8px;align-items:center;width:100%}
+  .sort-move .select{flex:1;min-width:0}
+  .sort-move .btn{flex:none}
+  /* Calendar: photo count badge no longer covers the date */
+  .cal-day .cal-count{top:3px;right:3px;left:auto;min-width:16px;height:16px;font-size:9.5px;line-height:16px;padding:0 4px}
+  .cal-day .cal-num{font-size:12px}
+}
+@media (max-width:600px){
+  .page > .row.between > .btn-row,.main .row.between > .btn-row{justify-content:flex-start}
+  .tt-step:not(.is-active){flex:0 0 auto}
+  .tt-step.is-active{flex:1 1 auto}
+}
+@media (max-width:400px){
+  /* Day cells are ~40px wide here: the colour dots already show photos, so drop the count badge */
+  .cal-day .cal-count{display:none}
+}
+/* Needs-review thumbnails were stretched tall and mostly blank: show the top of the slide at 4:3 */
+img.sort-thumb{width:88px;height:66px!important;aspect-ratio:4/3;object-fit:cover;object-position:top center;border:1px solid var(--border);flex:none}

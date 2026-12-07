@@ -101,7 +101,7 @@ if (!empty($session['semester_start'])) {
           <div class="folder-body">
             <span class="folder-color" style="background:var(--c<?= ((int) ($f['color_idx'] ?? 7) % 8) + 1 ?>)"></span>
             <?php $folderName = rtrim(trim((string) $f['name']), " -·"); ?>
-            <div style="min-width:0"><strong><?= View::e($folderName) ?></strong><?php if ($f['code']): ?><span class="caption"> · <?= View::e($f['code']) ?></span><?php endif; ?></div>
+            <div style="min-width:0"><strong><?= View::e($folderName) ?></strong><?php if ($f['code']): ?><small class="folder-code"><?= View::e($f['code']) ?></small><?php endif; ?></div>
             <span class="count"><?= (int) $f['count'] ?></span>
           </div>
         </a>

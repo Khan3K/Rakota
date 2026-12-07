@@ -77,7 +77,7 @@ $subjectFolders = array_values(array_filter($folders, fn ($f) => ($f['type'] ?? 
               <span class="folder-body">
                 <span class="folder-color" style="background:var(--c<?= ((int) ($f['color_idx'] ?? 7) % 8) + 1 ?>)"></span>
                 <?php $folderName = rtrim(trim((string) $f['name']), " -·"); ?>
-                <span style="min-width:0"><strong><?= View::e($folderName) ?></strong><?php if (!empty($f['code'])): ?><span class="caption"> · <?= View::e($f['code']) ?></span><?php endif; ?></span>
+                <span style="min-width:0"><strong><?= View::e($folderName) ?></strong><?php if (!empty($f['code'])): ?><small class="folder-code"><?= View::e($f['code']) ?></small><?php endif; ?></span>
                 <span class="count"><?= (int) $f['count'] ?></span>
               </span>
             </a>

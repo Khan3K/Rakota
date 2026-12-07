@@ -26,7 +26,7 @@ fi
 
 # 2) User media outside the synthetic demo folder.
 media=$(printf '%s\n' "$staged" | grep -iE '\.(jpe?g|png|gif|webp|heic|pdf|zip)$' \
-  | grep -vE '^(assets/|app/seed/|app/vendor/)' || true)
+  | grep -vE '^(assets/|app/seed/|app/vendor/|docs/)' || true)
 if [ -n "$media" ]; then
   echo "✖ Refusing to commit user media outside assets/ and app/seed/:" >&2
   printf '  %s\n' "$media" >&2

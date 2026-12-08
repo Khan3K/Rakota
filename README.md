@@ -122,7 +122,7 @@ Every university student does this:
 | **Bahasa Malaysia** | **Privacy page** |
 | ![BM](docs/screenshots/11-bahasa-malaysia.png) | ![Privacy](docs/screenshots/12-privacy.png) |
 
-**Real accounts on the live site** (admin console, names and emails blurred, see [User testing](#-user-testing)):
+**Live site in use:** 12 accounts created 6–8 December 2026, including our own team and test accounts (admin console, personal details blurred, see [User testing](#-user-testing)):
 
 ![Rakota admin console: 12 registered accounts, names and emails blurred](docs/screenshots/user-proof-accounts.png)
 
@@ -541,9 +541,9 @@ On **7 December 2026** we ran a 1-hour session with **10 MMU students** on the l
 
 **8 of 10 students (80%) said yes.**
 
-### Proof from the live site
+### Live site in use
 
-This screenshot from our admin console (**Admin → Accounts**, 8 December 2026) shows the accounts created on the live site between 6 and 8 December. There are **12 accounts, all active**. Some of them are our own team and test accounts, including the judge login.
+Separate from the test above, this screenshot from our admin console (**Admin → Accounts**, 8 December 2026) shows that the live site is working and in use. **12 accounts** were created between 6 and 8 December 2026, and all are active. Some of them are our own team and test accounts, including the judge login.
 
 ![Rakota admin console: 12 registered accounts, personal details blurred](docs/screenshots/user-proof-accounts.png)
 
@@ -556,7 +556,7 @@ This screenshot from our admin console (**Admin → Accounts**, 8 December 2026)
 | Criterion | Weight | Evidence |
 |---|---|---|
 | **Working product** | 40% | **Live** at the link above. Full flow: account → semester → timetable import → upload/Dropbox → automatic sorting → review → ZIP/PDF export. 28 migrations, admin console, repeatable benchmark, security audit. |
-| **Real-world usefulness** | 30% | Tested live with MMU students: 8 of 10 would use it, and 12 accounts are registered on the live site (see [User testing](#-user-testing)). Solves a weekly problem for **every student**. Built around Malaysian university timetables and course codes, bilingual EN/BM, works on cheap phones, and adds attendance, a photo calendar and timetable wallpapers students actually use. |
+| **Real-world usefulness** | 30% | Tested with 10 MMU students: 8 of 10 said they would use it (see [User testing](#-user-testing)). Solves a weekly problem for **every student**. Built around Malaysian university timetables and course codes, bilingual EN/BM, works on cheap phones, and adds attendance, a photo calendar and timetable wallpapers students actually use. |
 | **Creativity** | 20% | Uses **your timetable as the main AI signal**, which no gallery app does. A cost-aware cascade (memory → time → text → AI) that **learns from corrections**, fixes wrong phone clocks automatically and explains every decision. |
 | **Demo** | 10% | A 60-second story: a messy camera roll goes in, it sorts itself, you fix one file, and you download clean subject PDFs. The sample semester makes it repeatable. |
 
